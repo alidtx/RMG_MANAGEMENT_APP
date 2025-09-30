@@ -1062,7 +1062,7 @@ $(document).ready(function() {
             type: "POST",
             data: formData,
             headers: {
-                'X-CSRF-TOKEN': $('input[name="_token"]').val()
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) { 
              alert('Supplier Created successfully');
@@ -1097,7 +1097,7 @@ $('#update-supplier').on('submit', function(e) {
         type: "put",
         data: formData,
         headers: {
-              'X-CSRF-TOKEN': $('input[name="_token"]').val()
+              'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         },
         success: function(response) {
             alert('Supplier updated successfully');
@@ -1118,7 +1118,7 @@ function deleteSupplier(supplierId) {
     fetch(`/suppliers/${supplierId}`, {
         method: "DELETE",
         headers: {
-             'X-CSRF-TOKEN': $('input[name="_token"]').val()
+             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         }
     })
     .then(response => response.json())
@@ -1146,7 +1146,7 @@ $(document).ready(function() {
             type: "POST",
             data: formData,
             headers: {
-                'X-CSRF-TOKEN': $('input[name="_token"]').val()
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) { 
              alert('fabric Created successfully');
@@ -1215,7 +1215,7 @@ $('#updateFabric').on('submit', function(e) {
         type: "put",
         data: formData,
         headers: {
-              'X-CSRF-TOKEN': $('input[name="_token"]').val()
+              'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         },
         success: function(response) {
             alert('Supplier updated successfully');
@@ -1237,7 +1237,7 @@ function deleteFabric(FabricIdDelete) {
     fetch(`/fabric/${FabricIdDelete}`, {
         method: "DELETE",
         headers: {
-             'X-CSRF-TOKEN': $('input[name="_token"]').val()
+             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         }
     })
     .then(response => response.json())
