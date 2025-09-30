@@ -10,37 +10,40 @@ use App\Services\FabricService;
 class FabricController extends Controller
 {
     public function index(Request $request)
-    {      
-        $query = Fabric::with(['addedBy', 'updatedBy', 'fabrics']);
-        
-        if ($request->has('search') && $request->search != '') {
-            $query->search($request->search);
-        }
-     
-        if ($request->has('country') && $request->country != '') {
-            $query->byCountry($request->country);
-        }
-        
-        if ($request->has('company_name') && $request->company_name != '') {
-            $query->where('company_name', 'like', "%{$request->company_name}%");
-        }
-        
-        if ($request->has('representative_name') && $request->representative_name != '') {
-            $query->where('representative_name', 'like', "%{$request->representative_name}%");
-        }
-        
-        if ($request->has('start_date') && $request->start_date != '') {
-            $query->byDate($request->start_date, $request->end_date ?? null);
-        }
-        
-        $suppliers = $query->latest()->paginate($request->per_page ?? 15);
-        
-        if ($request->wantsJson()) {
-            return FabricResource::collection($suppliers);
-        }
-        
-        return view('suppliers.index', compact('suppliers'));
+{      
+    $query = Fabric::with(['addedBy', 'updatedBy']);
+
+    if ($request->has('search') && $request->search != '') {
+        $query->where(function ($q) use ($request) {
+            $q->where('fabric_no', 'like', "%{$request->search}%")
+              ->orWhere('composition', 'like', "%{$request->search}%")
+              ->orWhere('company_name', 'like', "%{$request->search}%");
+        });
     }
+
+    if ($request->has('company') && $request->company != '') {
+        $query->where('company_name', 'like', "%{$request->company}%");
+    }
+
+    if ($request->has('fabric_no') && $request->fabric_no != '') {
+        $query->where('fabric_no', 'like', "%{$request->fabric_no}%");
+    }
+
+    if ($request->has('composition') && $request->composition != '') {
+        $query->where('composition', 'like', "%{$request->composition}%");
+    }
+
+    $fabrics = $query->latest()->paginate($request->per_page ?? 5);
+
+    $activeTab = $request->input('active_tab', 'suppliers');
+
+    if ($request->wantsJson()) {
+        return FabricResource::collection($fabrics);
+    }
+
+    return view('dashboard.index', compact('fabrics', 'activeTab'));
+}
+
 
 
     public function store(StoreFabricRequest $request)

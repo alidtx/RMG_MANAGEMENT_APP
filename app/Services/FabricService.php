@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Auth;
 
 class FabricService
 {
-    public static function getPaginate($request, $perPage = 8)
+    public static function getPaginate($request, $perPage = 5)
     {
         $query = Fabric::with(['supplier']);
 

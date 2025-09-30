@@ -13,9 +13,14 @@
         <div class="border-b">
             <div class="flex">
                 <button id="suppliers-tab"
-                    class="tab-button py-4 px-6 font-medium border-b-2 border-blue-600 text-blue-600">Suppliers</button>
-                <button id="fabrics-tab"
-                    class="tab-button py-4 px-6 font-medium text-gray-500 hover:text-gray-700">Fabrics</button>
+                class="tab-button py-4 px-6 font-medium border-b-2 {{ request('active_tab', 'suppliers') == 'suppliers' ? 'border-blue-600 text-blue-600' : 'text-gray-500 hover:text-gray-700' }}">
+            Suppliers
+        </button>
+
+        <button id="fabrics-tab"
+                class="tab-button py-4 px-6 font-medium {{ request('active_tab') == 'fabrics' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-500 hover:text-gray-700' }}">
+            Fabrics
+        </button>
             </div>
         </div>
 
@@ -62,7 +67,7 @@
 
         <div class="flex justify-end mt-4">
             {{-- Reset --}}
-            <a href="{{ route('suppliers.index') }}"
+            <a href="{{ route('dashboard') }}"
                class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-lg mr-2">
                 Reset
             </a>
@@ -143,42 +148,48 @@
                 </button>
             </div>
             <!-- Filters -->
-            <div class="bg-gray-50 p-4 rounded-lg mb-6">
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Supplier</label>
-                        <select class="w-full border border-gray-300 rounded-lg px-3 py-2">
-                            <option value="">All Suppliers</option>
-                            <option value="1">Textile Masters Ltd.</option>
-                            <option value="2">Fabric World Inc.</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Fabric No</label>
-                        <input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2"
-                            placeholder="Search...">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Composition</label>
-                        <input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2"
-                            placeholder="Search...">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Production Type</label>
-                        <select class="w-full border border-gray-300 rounded-lg px-3 py-2">
-                            <option value="">All Types</option>
-                            <option value="sample">Sample Yardage</option>
-                            <option value="sms">SMS</option>
-                            <option value="bulk">Bulk</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="flex justify-end mt-4">
-                    <button class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-lg mr-2">Reset</button>
-                    <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">Apply
-                        Filters</button>
-                </div>
+            <form method="GET" action="{{ route('dashboard') }}">
+    <input type="hidden" name="active_tab" value="fabrics">
+
+    <div class="bg-gray-50 p-4 rounded-lg mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Search</label>
+                <input type="text" name="search" value="{{ request('search') }}"
+                       class="w-full border border-gray-300 rounded-lg px-3 py-2"
+                       placeholder="Search...">
             </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Company</label>
+                <input type="text" name="company" value="{{ request('company') }}"
+                       class="w-full border border-gray-300 rounded-lg px-3 py-2"
+                       placeholder="Search...">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Fabric No</label>
+                <input type="text" name="fabric_no" value="{{ request('fabric_no') }}"
+                       class="w-full border border-gray-300 rounded-lg px-3 py-2"
+                       placeholder="Search...">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Composition</label>
+                <input type="text" name="composition" value="{{ request('composition') }}"
+                       class="w-full border border-gray-300 rounded-lg px-3 py-2"
+                       placeholder="Search...">
+            </div>
+        </div>
+
+        <div class="flex justify-end mt-4">
+            <a href="{{ route('dashboard') }}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-lg mr-2">Reset</a>
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">Apply Filters</button>
+        </div>
+    </div>
+</form>
+
 
             <!-- Fabrics Table -->
             <x-data-table :headers="['#', 'Fabric', 'Supplier', 'Composition', 'GSM','Production_type','Color Panton Code', 'Actions']">
@@ -1285,6 +1296,16 @@ function openEyeFabricModal(FabricEyeId) {
         }
     });
 }
+
+document.addEventListener('DOMContentLoaded', function () {
+    const activeTab = "{{ request('active_tab', 'suppliers') }}";
+
+    if (activeTab === "fabrics") {
+        document.getElementById('fabrics-tab').click();
+    } else {
+        document.getElementById('suppliers-tab').click();
+    }
+})
 
     </script>
 </x-app-layout>

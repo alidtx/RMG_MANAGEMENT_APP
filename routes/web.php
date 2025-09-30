@@ -19,6 +19,7 @@ Route::middleware('auth')->group(function () {
    });
 
    Route::prefix('fabric')->name('fabric.')->group(function () {
+      Route::get('/', [FabricController::class, 'index'])->name('index');
       Route::post('store', [FabricController::class, 'store'])->name('store');
       Route::get('{fabric}', [FabricController::class, 'edit'])->name('edit');
       Route::put('{fabricUpdate}', [FabricController::class, 'update'])->name('update');
