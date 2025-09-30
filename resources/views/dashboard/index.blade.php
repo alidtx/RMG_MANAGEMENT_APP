@@ -29,40 +29,53 @@
                     <i class="fas fa-plus mr-2"></i> Add New Supplier
                 </button>
             </div>
-
-            <!-- Filters -->
-            <div class="bg-gray-50 p-4 rounded-lg mb-6">
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Country</label>
-                        <select class="w-full border border-gray-300 rounded-lg px-3 py-2">
-                            <option value="">All Countries</option>
-                            <option value="BD">Bangladesh</option>
-                            <option value="CN">China</option>
-                            <option value="IN">India</option>
-                            <option value="PK">Pakistan</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Company Name</label>
-                        <input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2"
-                            placeholder="Search...">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Representative</label>
-                        <input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2"
-                            placeholder="Search...">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Date Range</label>
-                        <input type="date" class="w-full border border-gray-300 rounded-lg px-3 py-2">
-                    </div>
-                </div>
-                <div class="flex justify-end mt-4">
-                    <button class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-lg mr-2">Reset</button>
-                    <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">Apply Filters</button>
-                </div>
+      <form method="GET" action="{{ route('dashboard') }}">
+    <div class="bg-gray-50 p-4 rounded-lg mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Search</label>
+                <input type="text" name="search" value="{{ request('search') }}"
+                       class="w-full border border-gray-300 rounded-lg px-3 py-2"
+                       placeholder="Search by company, code or representative...">
             </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Country</label>
+                <input type="text" name="country" value="{{ request('country') }}"
+                       class="w-full border border-gray-300 rounded-lg px-3 py-2"
+                       placeholder="Search country...">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Company Name</label>
+                <input type="text" name="company_name" value="{{ request('company_name') }}"
+                       class="w-full border border-gray-300 rounded-lg px-3 py-2"
+                       placeholder="Search company...">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Representative</label>
+                <input type="text" name="representative_name" value="{{ request('representative_name') }}"
+                       class="w-full border border-gray-300 rounded-lg px-3 py-2"
+                       placeholder="Search representative...">
+            </div>
+        </div>
+
+        <div class="flex justify-end mt-4">
+            {{-- Reset --}}
+            <a href="{{ route('suppliers.index') }}"
+               class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-lg mr-2">
+                Reset
+            </a>
+
+            {{-- Apply Filters --}}
+            <button type="submit"
+                    class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">
+                Apply Filters
+            </button>
+        </div>
+    </div>
+</form>
+
 
             <!-- Suppliers Table -->
             <x-data-table :headers="['#', 'Code', 'Company', 'Country', 'Email', 'Added Date', 'Actions']">

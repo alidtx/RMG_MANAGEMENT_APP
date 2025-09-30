@@ -34,13 +34,13 @@ class SupplierController extends Controller
             $query->byDate($request->start_date, $request->end_date ?? null);
         }
         
-        $suppliers = $query->latest()->paginate($request->per_page ?? 15);
+        $suppliers = $query->latest()->paginate($request->per_page ?? 5);
         
         if ($request->wantsJson()) {
             return SupplierResource::collection($suppliers);
         }
         
-        return view('suppliers.index', compact('suppliers'));
+        return view('dashboard.index', compact('suppliers'));
     }
 
 

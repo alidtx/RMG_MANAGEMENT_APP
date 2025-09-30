@@ -10,6 +10,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::prefix('suppliers')->name('suppliers.')->group(function () {
+      Route::get('/', [SupplierController::class, 'index'])->name('index');
       Route::post('store', [SupplierController::class, 'store'])->name('store');
       Route::get('{supplier}', [SupplierController::class, 'edit'])->name('edit');
       Route::put('{supplierUpdate}', [SupplierController::class, 'update'])->name('update');
