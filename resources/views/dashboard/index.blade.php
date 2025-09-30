@@ -197,6 +197,8 @@
          
            
                 @foreach ($fabrics as $fabric)
+
+                
                 <tr>
                     <td class="px-6 py-4 whitespace-nowrap">
                      {{ $loop->iteration }}
@@ -205,7 +207,7 @@
                         <div class="text-sm font-medium text-gray-900">{{$fabric->fabric_no}}</div>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap">
-                        <div class="text-sm text-gray-500">{{$fabric->supplier_id}}</div>
+                        <div class="text-sm text-gray-500">{{ $fabric['supplier']['company_name'] ?? '' }}</div>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap">
                         <div class="text-sm text-gray-900">{{$fabric->composition}}</div>

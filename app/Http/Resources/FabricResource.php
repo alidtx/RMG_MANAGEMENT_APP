@@ -17,9 +17,7 @@ class FabricResource extends JsonResource
         return [
             'id' => $this->id,
             'supplier_id' => $this->supplier_id,
-            'supplier' => $this->whenLoaded('supplier', function () {
-                return new SupplierResource($this->supplier);
-            }),
+            'supplier' => new SupplierResource($this->whenLoaded('supplier')),
             'fabric_no' => $this->fabric_no,
             'composition' => $this->composition,
             'gsm' => $this->gsm,
@@ -40,8 +38,8 @@ class FabricResource extends JsonResource
             'image_path' => $this->image_path,
             'image_url' => $this->image_path ? asset('storage/' . $this->image_path) : null,
             'barcode' => $this->barcode,
-            'added_by' => $this->added_by,
-            'updated_by' => $this->updated_by,
+             'added_by' => new UserResource($this->whenLoaded('addedBy')),
+             'updated_by'=> new UserResource($this->whenLoaded('updatedBy')),
             'created_at' => $this->created_at?->format('Y-m-d H:i:s'),
             'updated_at' => $this->updated_at?->format('Y-m-d H:i:s'),
             'deleted_at' => $this->deleted_at?->format('Y-m-d H:i:s'),
