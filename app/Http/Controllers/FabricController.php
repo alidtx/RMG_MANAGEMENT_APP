@@ -7,6 +7,7 @@ use App\Http\Requests\StoreFabricRequest;
 use App\Http\Resources\FabricResource;
 use Illuminate\Http\Request;
 use App\Services\FabricService;
+use Picqer\Barcode\BarcodeGeneratorPNG;
 class FabricController extends Controller
 {
     public function index(Request $request)
@@ -104,4 +105,22 @@ public function destroy($supplierDelete)
         'message' => 'Supplier deleted successfully.'
     ], 200);
 }
+
+
+
+
+public function downloadBarcode($id)
+{
+    $fabric = Fabric::findOrFail($id);
+
+    $generator = new BarcodeGeneratorPNG();
+    $barcode = $generator->getBarcode($fabric->barcode, $generator::TYPE_CODE_128);
+
+    return response($barcode)
+        ->header('Content-Type', 'image/png')
+        ->header('Content-Disposition', 'attachment; filename="barcode-'.$fabric->barcode.'.png"');
+}
+
+
+
 }

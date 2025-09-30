@@ -236,6 +236,8 @@
                                     <i class="fas fa-eye"></i>
                          </button>
 
+                         <button class="text-purple-600 hover:text-purple-900 mr-3"  onclick="BarcodeGenerator('{{ route('fabric.barcode', $fabric->id) }}')"><i class="fas fa-barcode"></i></button>
+
                          <button type="submit" class="text-red-600 hover:text-red-900"
                             onclick="deleteFabric({{ $fabric->id }})">
                             <i class="fas fa-trash"></i>
@@ -1308,6 +1310,10 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('suppliers-tab').click();
     }
 })
+
+function BarcodeGenerator(url) {
+    window.location.href = url;
+}
 
     </script>
 </x-app-layout>

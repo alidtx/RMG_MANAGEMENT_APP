@@ -25,6 +25,7 @@ Route::middleware('auth')->group(function () {
       Route::put('{fabricUpdate}', [FabricController::class, 'update'])->name('update');
       Route::delete('{fabricDelete}', [FabricController::class, 'destroy'])->name('destroy');
       Route::get('{fabricEyes}', [FabricController::class, 'fabricView'])->name('fabricView');
+      Route::get('barcode/{fabric}', [FabricController::class, 'downloadBarcode'])->name('barcode');
    });
 
 
