@@ -3,43 +3,39 @@
 namespace App\Http\Controllers;
 
 use App\Http\Resources\FabricResource;
-use Illuminate\Http\Request;
 use App\Http\Resources\SupplierResource;
-use App\Models\Fabric;
 use App\Services\SupplierService;
 use App\Services\FabricService;
-use App\Models\Supplier;
+use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
-    public function index(Request $request, ?Supplier $supplier = null, ?Fabric $fabric = null)
+    public function index(Request $request)
     {
-         
+        
+        $supplierPaginator = SupplierService::getPaginate($request);
+        $suppliers = SupplierResource::collection($supplierPaginator);
 
-        $suppliers = SupplierResource::collection(
-            SupplierService::getPaginate($request)
-        );
+        
+        $fabricPaginator = FabricService::getPaginate($request);
+        $fabrics = FabricResource::collection($fabricPaginator);
 
-        $fabrics = FabricResource::collection(
-            FabricService::getPaginate($request)
-        );
-        $totalSupplier=$suppliers->count();
-        $totalFabric=$fabrics->count();
+        $totalSupplier = $supplierPaginator->total();
+        $totalFabric = $fabricPaginator->total();
 
         $fabricBalance = null;
-        if ($fabrics->isNotEmpty()) {
-        $fabricBalance = calculateFabricBalance($fabrics->first()->id);
+        if ($fabricPaginator->isNotEmpty()) {
+            $fabricBalance = calculateFabricBalance($fabricPaginator->first()->id);
         }
 
-        return view('dashboard.index', 
-        compact('suppliers',
-        'fabrics',
-        'totalSupplier',
-        'totalFabric',
-        'fabricBalance'
-         ));
+        return view('dashboard.index', [
+            'suppliers' => $suppliers,
+            'fabrics' => $fabrics,
+            'totalSupplier' => $totalSupplier,
+            'totalFabric' => $totalFabric,
+            'fabricBalance' => $fabricBalance,
+            'supplierPaginator' => $supplierPaginator,
+            'fabricPaginator' => $fabricPaginator,
+        ]);
     }
-
-
-
 }
