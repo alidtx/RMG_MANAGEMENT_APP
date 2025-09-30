@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use Faker\Factory as Faker;
 class SupplierService
 {
-    public static function getPaginate($request, $perPage = 5)
+    public static function getPaginate($request, $perPage = 8)
     {
         $query = Supplier::query();
 

@@ -1,6 +1,6 @@
 @props([
     'title'=>'Total Suppliers',
-    'value'=>50,
+    'value'=>$value,
     'icon' => 'fas fa-chart-line',
     'iconBg' => 'bg-blue-100',
     'iconColor' => 'text-blue-600'

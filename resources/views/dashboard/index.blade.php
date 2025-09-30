@@ -1,13 +1,11 @@
 <x-app-layout>
     <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-        <x-cards.stats-card title="Total Suppliers" value="42" icon="fas fa-truck" iconBg="bg-blue-100"
+        <x-cards.stats-card title="Total Suppliers" value="{{$totalSupplier}}" icon="fas fa-truck" iconBg="bg-blue-100"
             iconColor="text-blue-600" />
-        <x-cards.stats-card title="Total Fabrics" value="156" icon="fas fa-tshirt" iconBg="bg-green-100"
+        <x-cards.stats-card title="Total Fabrics" value="{{$totalFabric}}" icon="fas fa-tshirt" iconBg="bg-green-100"
             iconColor="text-green-600" />
-        <x-cards.stats-card title="Low Stock Items" value="8" icon="fas fa-exclamation-triangle"
+        <x-cards.stats-card title="Total Remaining Balance" value="{{$fabricBalance}}" icon="fas fa-exclamation-triangle"
             iconBg="bg-yellow-100" iconColor="text-yellow-600" />
-        <x-cards.stats-card title="Pending Orders" value="12" icon="fas fa-clipboard-list" iconBg="bg-red-100"
-            iconColor="text-red-600" />
     </div>
 
     <!-- Main Content Tabs -->

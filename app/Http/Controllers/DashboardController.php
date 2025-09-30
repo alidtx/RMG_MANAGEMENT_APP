@@ -22,7 +22,21 @@ class DashboardController extends Controller
         $fabrics = FabricResource::collection(
             FabricService::getPaginate($request)
         );
-        return view('dashboard.index', compact('suppliers','fabrics'));
+        $totalSupplier=$suppliers->count();
+        $totalFabric=$fabrics->count();
+
+        $fabricBalance = null;
+        if ($fabrics->isNotEmpty()) {
+        $fabricBalance = calculateFabricBalance($fabrics->first()->id);
+        }
+
+        return view('dashboard.index', 
+        compact('suppliers',
+        'fabrics',
+        'totalSupplier',
+        'totalFabric',
+        'fabricBalance'
+         ));
     }
 
 
