@@ -6,6 +6,7 @@ use App\Http\Resources\FabricResource;
 use App\Http\Resources\SupplierResource;
 use App\Services\SupplierService;
 use App\Services\FabricService;
+use App\Models\Fabric;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -19,7 +20,7 @@ class DashboardController extends Controller
 
         $fabricPaginator = FabricService::getPaginate($request);
         $fabrics = FabricResource::collection($fabricPaginator);
-
+        $trashRecords=Fabric::onlyTrashed()->get();
         $totalSupplier = $supplierPaginator->total();
         $totalFabric = $fabricPaginator->total();
 
@@ -31,6 +32,7 @@ class DashboardController extends Controller
         return view('dashboard.index', [
             'suppliers' => $suppliers,
             'fabrics' => $fabrics,
+            'trashRecords'=> $trashRecords,
             'totalSupplier' => $totalSupplier,
             'totalFabric' => $totalFabric,
             'fabricBalance' => $fabricBalance,

@@ -8,21 +8,27 @@ use Illuminate\Support\Facades\Auth;
 
 class FabricService
 {
-    public static function getPaginate($request, $perPage = 5)
-    {
-        $query = Fabric::with(['supplier']);
+   public static function getPaginate($request, $perPage = 5)
+{
+    $query = Fabric::with(['supplier'])
+        ->whereNull('deleted_at');   
 
-        if ($request->has('search') && $request->search != '') {
-            $query->where('fabric_no', 'like', '%' . $request->search . '%')
-                ->orWhere('composition', 'like', '%' . $request->search . '%')
-                ->orWhere('production_type', 'like', '%' . $request->search . '%')
-                ->orWhereHas('supplier', function ($q) use ($request) {
-                    $q->where('company_name', 'like', '%' . $request->search . '%');
-                });
-        }
+    if ($request->has('search') && $request->search != '') {
+        $search = $request->search;
 
-        return $query->latest()->paginate($perPage);
+        $query->where(function ($q) use ($search) {
+            $q->where('fabric_no', 'like', "%$search%")
+              ->orWhere('composition', 'like', "%$search%")
+              ->orWhere('production_type', 'like', "%$search%")
+              ->orWhereHas('supplier', function ($sq) use ($search) {
+                  $sq->where('company_name', 'like', "%$search%");
+              });
+        });
     }
+
+    return $query->latest()->paginate($perPage);
+}
+
     public static function createFabric(array $data)
     {
         return Fabric::create([

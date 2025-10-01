@@ -21,6 +21,7 @@
                     class="tab-button py-4 px-6 font-medium {{ request('active_tab') == 'fabrics' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-500 hover:text-gray-700' }}">
                     Fabrics
                 </button>
+                <button id="trash-tab" class="tab-button py-4 px-6 font-medium text-gray-500 hover:text-gray-700">Trash</button>
             </div>
         </div>
 
@@ -262,7 +263,62 @@
             <br>
             {{ $fabrics->links() }}
         </div>
-    </div>
+
+   <!-- Trash Section -->
+            <div id="trash-content" class="tab-content p-6 hidden">
+                <!-- Trash Table -->
+                <div class="overflow-x-auto rounded-lg border border-gray-200">
+                <x-data-table :headers="[
+                '#',
+                'Fabric',
+                'Supplier',
+                'Composition',
+                'GSM',
+                'Production_type',
+                'Color Panton Code',
+            ]">
+                @if ($trashRecords->isNotEmpty())
+
+
+                    @foreach ($trashRecords as $trashRecord)
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                {{ $loop->iteration }}
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-medium text-gray-900">{{ $trashRecord->fabric_no }}</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-500">{{ $trashRecord['supplier']['company_name'] ?? '' }}
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-900">{{ $trashRecord->composition }}</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-500">{{ $trashRecord->gsm }}</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                {{ $trashRecord->production_type }}
+                            </td>
+
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                {{ $trashRecord->color_pantone_code }}
+                            </td>
+
+                        </tr>
+                    @endforeach
+                @else
+                    <tr>
+                        <td colspan="7" class="px-6 py-4 text-center text-gray-500">
+                            No data available
+                        </td>
+                    </tr>
+                @endif
+            </x-data-table>
+                </div>
+            </div>
+     </div>
 
     <!-- Create Supplier Modal -->
     <x-modal name="create-supplier" :show="false" maxWidth="2xl">
