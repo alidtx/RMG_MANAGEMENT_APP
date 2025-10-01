@@ -50,6 +50,35 @@ Thank you for considering contributing to the Laravel framework! The contributio
 
 ## Code of Conduct
 
+First step: Clone the application from git public rep.
+
+Second step: install composer.
+  -> composer Install
+
+generate Env file.
+   ->cp .env.example .env
+
+Third step: Generate App key. 
+   -> php artisan key:generate
+
+install Yarn:
+   ->yarn install
+    ->yarn dev
+
+Connect the database to env.
+
+Forth step: Migrate the database.
+  ->php artisan migrate
+
+Fifth: Run the Seeder
+  -> php artisan db:seed --class=DatabaseSeeder 
+   
+Login credential :
+   Email: alirimon5@gmail.com
+   password: password 
+
+Then check the features
+
 In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
 ## Security Vulnerabilities
