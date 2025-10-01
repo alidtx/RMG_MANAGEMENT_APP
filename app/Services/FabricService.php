@@ -14,11 +14,11 @@ class FabricService
 
         if ($request->has('search') && $request->search != '') {
             $query->where('fabric_no', 'like', '%' . $request->search . '%')
-                  ->orWhere('composition', 'like', '%' . $request->search . '%')
-                  ->orWhere('production_type', 'like', '%' . $request->search . '%')
-                  ->orWhereHas('supplier', function ($q) use ($request) {
-                      $q->where('company_name', 'like', '%' . $request->search . '%');
-                  });
+                ->orWhere('composition', 'like', '%' . $request->search . '%')
+                ->orWhere('production_type', 'like', '%' . $request->search . '%')
+                ->orWhereHas('supplier', function ($q) use ($request) {
+                    $q->where('company_name', 'like', '%' . $request->search . '%');
+                });
         }
 
         return $query->latest()->paginate($perPage);
@@ -73,7 +73,7 @@ class FabricService
             'image_path' => $data['image_path'] ?? null,
             'updated_by' => Auth::user()->id ?? null,
         ]);
-        
+
         return $fabric;
     }
 

@@ -12,11 +12,11 @@ class DashboardController extends Controller
 {
     public function index(Request $request)
     {
-        
+
         $supplierPaginator = SupplierService::getPaginate($request);
         $suppliers = SupplierResource::collection($supplierPaginator);
 
-        
+
         $fabricPaginator = FabricService::getPaginate($request);
         $fabrics = FabricResource::collection($fabricPaginator);
 
