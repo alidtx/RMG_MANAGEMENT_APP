@@ -1337,7 +1337,7 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function(response) {
-                    alert('Supplier updated successfully');
+                    alert('Fabric updated successfully');
                     window.dispatchEvent(new CustomEvent('close-modal'));
                     location.reload();
                 },
@@ -1391,7 +1391,7 @@
                 },
                 error: function(xhr, status, error) {
                     console.error('Error fetching supplier:', error);
-                    alert('Error loading supplier data');
+                    alert('Error loading fabric data');
                 }
             });
         }
