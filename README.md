@@ -52,6 +52,8 @@ Thank you for considering contributing to the Laravel framework! The contributio
 
 First step: Clone the application from git public rep.
 
+https://github.com/alidtx/RMG_MANAGEMENT_APP.git
+
 Second step: install composer.
   -> composer Install
 
@@ -78,6 +80,7 @@ Login credential :
    password: password 
 
 Then check the features
+
 
 In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
